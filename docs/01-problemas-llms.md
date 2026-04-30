@@ -4,20 +4,20 @@
 
 ---
 
-## 🤔 ¿Por qué necesitamos más que una API?
+##  ¿Por qué necesitamos más que una API?
 
 Los LLMs son increíblemente poderosos, pero tienen **limitaciones reales** que necesitas conocer antes de construir productos con ellos.
 
 ---
 
-## 🚨 Los 5 Problemas Fundamentales
+##  Los 5 Problemas Fundamentales
 
 ### 1. Alucinaciones
 El modelo **inventa información** con total confianza.
 
 ```
-👤 "¿Cuál es el teléfono de soporte de mi empresa?"
-🤖 "El teléfono de soporte es +1-800-555-0123"  ← INVENTADO
+ "¿Cuál es el teléfono de soporte de mi empresa?"
+ "El teléfono de soporte es +1-800-555-0123"  ← INVENTADO
 ```
 
 **¿Por qué pasa?** El LLM genera texto estadísticamente probable, no verdadero. No tiene acceso a tus datos reales.
@@ -35,7 +35,7 @@ El modelo solo puede "ver" una cantidad limitada de texto a la vez.
 | GPT-4o | ~128K tokens |
 | Claude 3.5 | ~200K tokens |
 
-> 💡 **1 token ≈ 0.75 palabras en inglés**, menos en español.
+>  **1 token ≈ 0.75 palabras en inglés**, menos en español.
 
 **Problema real:** Si tu documento tiene 500 páginas, no cabe en una sola llamada.
 
@@ -53,7 +53,7 @@ respuesta = llm.invoke("Me llamo Sebastián")
 
 # Llamada 2
 respuesta = llm.invoke("¿Cómo me llamo?")
-# → "No tengo esa información" 😱
+# → "No tengo esa información" 
 ```
 
 **Solución:** Memory en LangChain (Módulos 03 y 08).
@@ -64,8 +64,8 @@ respuesta = llm.invoke("¿Cómo me llamo?")
 El modelo fue entrenado hasta una fecha específica. **No sabe qué pasó después**.
 
 ```
-👤 "¿Cuánto vale el dólar hoy?"
-🤖 "Según mis datos de entrenamiento..." ← DESACTUALIZADO
+ "¿Cuánto vale el dólar hoy?"
+ "Según mis datos de entrenamiento..." ← DESACTUALIZADO
 ```
 
 **Solución:** Tools y APIs externas (Módulo 06).
@@ -79,23 +79,23 @@ El modelo solo genera texto. **No puede** enviar emails, consultar bases de dato
 
 ---
 
-## 🔑 Resumen Visual
+##  Resumen Visual
 
 ```mermaid
 graph TD
-    A[LLM Crudo] --> B[❌ Alucina]
-    A --> C[❌ Contexto limitado]
-    A --> D[❌ Sin memoria]
-    A --> E[❌ Desactualizado]
-    A --> F[❌ No ejecuta acciones]
+    A[LLM Crudo] --> B[ Alucina]
+    A --> C[ Contexto limitado]
+    A --> D[ Sin memoria]
+    A --> E[ Desactualizado]
+    A --> F[ No ejecuta acciones]
     
-    B --> G[✅ RAG]
-    C --> H[✅ Chunking + Embeddings]
-    D --> I[✅ Memory]
-    E --> J[✅ Tools + APIs]
-    F --> K[✅ Agents]
+    B --> G[ RAG]
+    C --> H[ Chunking + Embeddings]
+    D --> I[ Memory]
+    E --> J[ Tools + APIs]
+    F --> K[ Agents]
     
-    G --> L[🧠 LangChain]
+    G --> L[ LangChain]
     H --> L
     I --> L
     J --> L
@@ -104,7 +104,7 @@ graph TD
 
 ---
 
-## 💡 Conclusión
+##  Conclusión
 
 **LangChain existe porque los LLMs solos no son suficientes.** Necesitas un framework que agregue:
 - Contexto real (RAG)

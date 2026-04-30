@@ -4,7 +4,7 @@
 
 ---
 
-## 🎯 ¿Qué Diferencia un Agent de un Chain?
+##  ¿Qué Diferencia un Agent de un Chain?
 
 | Chain | Agent |
 |-------|-------|
@@ -14,19 +14,19 @@
 
 ```mermaid
 graph TD
-    A[❓ Pregunta del usuario] --> B{🤖 Agent}
-    B -->|necesita datos| C[🔧 Tool: buscar en DB]
-    B -->|necesita cálculo| D[🔧 Tool: calculadora]
-    B -->|ya tiene todo| E[📝 Respuesta final]
+    A[ Pregunta del usuario] --> B{ Agent}
+    B -->|necesita datos| C[ Tool: buscar en DB]
+    B -->|necesita cálculo| D[ Tool: calculadora]
+    B -->|ya tiene todo| E[ Respuesta final]
     C --> B
     D --> B
 ```
 
-> 💡 Un Agent es un LLM que **razona** sobre qué hacer, ejecuta tools, observa resultados, y repite hasta tener la respuesta.
+>  Un Agent es un LLM que **razona** sobre qué hacer, ejecuta tools, observa resultados, y repite hasta tener la respuesta.
 
 ---
 
-## 🧠 El Patrón ReAct
+##  El Patrón ReAct
 
 Los agents modernos usan el patrón **ReAct** (Reasoning + Acting):
 
@@ -40,7 +40,7 @@ Respuesta:   Bitcoin cuesta $67,234.50 USD ahora
 
 ---
 
-## 🚀 Ejemplo 1: Agent Básico
+##  Ejemplo 1: Agent Básico
 
 ```python
 from langchain_openai import ChatOpenAI
@@ -54,9 +54,9 @@ def buscar_clima(ciudad: str) -> str:
     """Busca el clima actual de una ciudad."""
     # Simulado — en producción usarías una API real
     climas = {
-        "bogota": "☁️ 14°C, nublado",
-        "medellin": "🌤️ 24°C, parcialmente nublado",
-        "cartagena": "☀️ 32°C, soleado"
+        "bogota": "️ 14°C, nublado",
+        "medellin": "️ 24°C, parcialmente nublado",
+        "cartagena": "️ 32°C, soleado"
     }
     return climas.get(ciudad.lower(), f"No tengo datos de {ciudad}")
 
@@ -93,14 +93,14 @@ print(resultado["output"])
 ```
 > Entering new AgentExecutor chain...
 Invoking: `buscar_clima` with `{'ciudad': 'medellin'}`
-🌤️ 24°C, parcialmente nublado
-El clima en Medellín es 24°C y parcialmente nublado 🌤️
+️ 24°C, parcialmente nublado
+El clima en Medellín es 24°C y parcialmente nublado ️
 > Finished chain.
 ```
 
 ---
 
-## 🚀 Ejemplo 2: Agent con Supabase
+##  Ejemplo 2: Agent con Supabase
 
 ```python
 from supabase import create_client
@@ -140,7 +140,7 @@ def crear_pedido(producto_id: int, cantidad: int) -> str:
         "estado": "pendiente"
     }).execute()
     
-    return f"✅ Pedido creado: {resultado.data[0]['id']}"
+    return f" Pedido creado: {resultado.data[0]['id']}"
 
 # Agent con tools de Supabase
 tools = [buscar_productos, crear_pedido, calcular]
@@ -155,7 +155,7 @@ resultado = executor.invoke({
 
 ---
 
-## 🚀 Ejemplo 3: Agent con Memoria
+##  Ejemplo 3: Agent con Memoria
 
 ```python
 from langchain_community.chat_message_histories import ChatMessageHistory
@@ -187,7 +187,7 @@ agent_con_memoria.invoke({"input": "¿Cómo me llamo?"}, config=config)
 
 ---
 
-## 🔄 Ciclo del Agent
+##  Ciclo del Agent
 
 ```mermaid
 graph TD
@@ -200,7 +200,7 @@ graph TD
 
 ---
 
-## ⚠️ Configuración Importante
+## ️ Configuración Importante
 
 | Parámetro | Qué hace | Recomendación |
 |-----------|----------|---------------|
@@ -221,7 +221,7 @@ executor = AgentExecutor(
 
 ---
 
-## 📋 Agents vs Chains — ¿Cuándo Usar Cada Uno?
+##  Agents vs Chains — ¿Cuándo Usar Cada Uno?
 
 | Usa Chain cuando... | Usa Agent cuando... |
 |---------------------|---------------------|

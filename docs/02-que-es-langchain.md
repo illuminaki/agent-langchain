@@ -4,7 +4,7 @@
 
 ---
 
-## 🧩 Definición Simple
+##  Definición Simple
 
 **LangChain** es un framework de Python/JS que te permite construir aplicaciones con LLMs de forma modular.
 
@@ -12,24 +12,24 @@
 
 ---
 
-## 🏗️ El Ecosistema LangChain
+## ️ El Ecosistema LangChain
 
 ```mermaid
 graph TB
-    subgraph "🧱 LangChain Core"
+    subgraph " LangChain Core"
         A[Prompts] --> B[Models]
         B --> C[Output Parsers]
         A --> D[Chains]
         D --> E[Agents]
     end
     
-    subgraph "📦 Integraciones"
+    subgraph " Integraciones"
         F[OpenAI]
         G[Supabase]
         H[APIs Externas]
     end
     
-    subgraph "🔧 Herramientas"
+    subgraph " Herramientas"
         I[LangSmith - Debug]
         J[LangServe - Deploy]
         K[LangGraph - Workflows]
@@ -42,7 +42,7 @@ graph TB
 
 ---
 
-## 🔑 Conceptos Clave
+##  Conceptos Clave
 
 ### 1. Models (Modelos)
 La conexión al LLM. LangChain soporta múltiples proveedores.
@@ -84,7 +84,7 @@ Patrón para darle **contexto real** al modelo desde tus propios datos.
 
 ---
 
-## 🔗 LCEL — LangChain Expression Language
+##  LCEL — LangChain Expression Language
 
 La forma moderna de componer componentes en LangChain usa el operador pipe `|`:
 
@@ -99,14 +99,14 @@ chain = prompt | llm | output_parser
 ```
 
 **¿Por qué LCEL?**
-- ✅ Sintaxis limpia y legible
-- ✅ Streaming automático
-- ✅ Ejecución en paralelo
-- ✅ Reintentos y fallbacks
+-  Sintaxis limpia y legible
+-  Streaming automático
+-  Ejecución en paralelo
+-  Reintentos y fallbacks
 
 ---
 
-## 📦 Paquetes Principales
+##  Paquetes Principales
 
 | Paquete | Para qué sirve |
 |---------|----------------|
@@ -118,7 +118,7 @@ chain = prompt | llm | output_parser
 
 ---
 
-## 🆚 ¿Por qué LangChain y no directo a la API?
+##  ¿Por qué LangChain y no directo a la API?
 
 | Aspecto | API Directa | LangChain |
 |---------|------------|-----------|
@@ -131,7 +131,7 @@ chain = prompt | llm | output_parser
 
 ---
 
-## 💡 Conclusión
+##  Conclusión
 
 LangChain te da **piezas modulares** para resolver cada problema de los LLMs que vimos en el módulo anterior. En el siguiente módulo, vamos a construir tu primera chain.
 

@@ -4,26 +4,26 @@
 
 ---
 
-## 🎯 ¿Qué es RAG?
+##  ¿Qué es RAG?
 
 **RAG** (Retrieval-Augmented Generation) es un patrón que resuelve el problema de las alucinaciones dandole al LLM **contexto real** antes de que responda.
 
 ```mermaid
 graph LR
-    A[📄 Tus Documentos] --> B[✂️ Chunks]
-    B --> C[🧮 Embeddings]
-    C --> D[(🗄️ Supabase pgvector)]
+    A[ Tus Documentos] --> B[️ Chunks]
+    B --> C[ Embeddings]
+    C --> D[(️ Supabase pgvector)]
     
-    E[❓ Pregunta del usuario] --> F[🧮 Embedding de la pregunta]
+    E[ Pregunta del usuario] --> F[ Embedding de la pregunta]
     F --> D
-    D -->|documentos similares| G[📝 Prompt + Contexto]
-    G --> H[🤖 LLM]
-    H --> I[✅ Respuesta fundamentada]
+    D -->|documentos similares| G[ Prompt + Contexto]
+    G --> H[ LLM]
+    H --> I[ Respuesta fundamentada]
 ```
 
 ---
 
-## 🏗️ Setup: Supabase con pgvector
+## ️ Setup: Supabase con pgvector
 
 ### Paso 1: Activar pgvector en Supabase
 
@@ -76,7 +76,7 @@ $$;
 
 ---
 
-## 📦 Instalar Dependencias
+##  Instalar Dependencias
 
 ```bash
 pip install langchain langchain-openai langchain-community supabase vecs
@@ -84,7 +84,7 @@ pip install langchain langchain-openai langchain-community supabase vecs
 
 ---
 
-## 🚀 Pipeline RAG Completo
+##  Pipeline RAG Completo
 
 ### Paso 1: Cargar Documentos
 
@@ -117,7 +117,7 @@ chunks = splitter.split_documents(docs)
 print(f"Chunks generados: {len(chunks)}")
 ```
 
-> 💡 **¿Por qué chunks?** Un documento de 100 páginas no cabe en la ventana de contexto. Los chunks permiten buscar solo las partes relevantes.
+>  **¿Por qué chunks?** Un documento de 100 páginas no cabe en la ventana de contexto. Los chunks permiten buscar solo las partes relevantes.
 
 ### Paso 3: Crear Embeddings y Guardar en Supabase
 
@@ -145,7 +145,7 @@ vector_store = SupabaseVectorStore.from_documents(
     query_name="match_documents"
 )
 
-print("✅ Documentos guardados en Supabase con embeddings")
+print(" Documentos guardados en Supabase con embeddings")
 ```
 
 ### Paso 4: Buscar Documentos Similares
@@ -158,7 +158,7 @@ resultados = vector_store.similarity_search(
 )
 
 for doc in resultados:
-    print(f"📄 {doc.page_content[:100]}...")
+    print(f" {doc.page_content[:100]}...")
 ```
 
 ### Paso 5: Chain RAG Completo
@@ -209,7 +209,7 @@ print(respuesta)
 
 ---
 
-## 🔀 Flujo Completo Visualizado
+##  Flujo Completo Visualizado
 
 ```mermaid
 sequenceDiagram
@@ -227,7 +227,7 @@ sequenceDiagram
 
 ---
 
-## ⚙️ Parámetros Importantes
+## ️ Parámetros Importantes
 
 | Parámetro | Qué hace | Recomendación |
 |-----------|----------|---------------|
@@ -238,7 +238,7 @@ sequenceDiagram
 
 ---
 
-## 🛡️ Tips para RAG en Producción
+## ️ Tips para RAG en Producción
 
 1. **Pre-procesa bien** — Limpia tus documentos antes de hacer chunking
 2. **Metadata es clave** — Agrega `source`, `page`, `category` a cada chunk
@@ -248,7 +248,7 @@ sequenceDiagram
 
 ---
 
-## 🆚 ¿Por qué Supabase para RAG?
+##  ¿Por qué Supabase para RAG?
 
 | Ventaja | Detalle |
 |---------|---------|

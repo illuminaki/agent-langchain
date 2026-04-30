@@ -4,22 +4,22 @@
 
 ---
 
-## 🎯 ¿Qué es un Tool?
+##  ¿Qué es un Tool?
 
 Un **Tool** es una función Python que el LLM puede **decidir usar** para obtener información o ejecutar acciones.
 
 ```mermaid
 graph LR
-    A[LLM] -->|decide llamar| B[🔧 Tool: buscar_clima]
+    A[LLM] -->|decide llamar| B[ Tool: buscar_clima]
     B -->|resultado| A
     A -->|respuesta final| C[Usuario]
 ```
 
-> 💡 Los Tools son el puente entre el LLM y el **mundo real** — resuelven el problema de desactualización y falta de acción.
+>  Los Tools son el puente entre el LLM y el **mundo real** — resuelven el problema de desactualización y falta de acción.
 
 ---
 
-## 🚀 Ejemplo 1: Crear un Tool Simple
+##  Ejemplo 1: Crear un Tool Simple
 
 ```python
 from langchain_core.tools import tool
@@ -40,11 +40,11 @@ print(calcular_precio.invoke({"precio": 100, "descuento": 15}))
 # → "Precio final: $85.00 (descuento del 15%)"
 ```
 
-> ⚠️ **El docstring es CRUCIAL** — es lo que el LLM lee para decidir cuándo usar el tool.
+> ️ **El docstring es CRUCIAL** — es lo que el LLM lee para decidir cuándo usar el tool.
 
 ---
 
-## 🚀 Ejemplo 2: Tool que Llama a una API
+##  Ejemplo 2: Tool que Llama a una API
 
 ```python
 import requests
@@ -68,7 +68,7 @@ def obtener_precio_crypto(moneda: str) -> str:
 
 ---
 
-## 🔗 Bind Tools al LLM
+##  Bind Tools al LLM
 
 ```python
 from langchain_openai import ChatOpenAI
@@ -86,7 +86,7 @@ print(respuesta.tool_calls)
 
 ---
 
-## 🚀 Ejemplo 3: Ciclo Completo — Tool Calling
+##  Ejemplo 3: Ciclo Completo — Tool Calling
 
 ```python
 from langchain_core.messages import HumanMessage, ToolMessage
@@ -115,7 +115,7 @@ print(respuesta_final.content)
 
 ---
 
-## 🧰 Tool con Supabase
+##  Tool con Supabase
 
 ```python
 from supabase import create_client
@@ -139,7 +139,7 @@ def buscar_usuario(email: str) -> str:
 
 ---
 
-## 🔀 Flujo de Tool Calling
+##  Flujo de Tool Calling
 
 ```mermaid
 sequenceDiagram
@@ -156,7 +156,7 @@ sequenceDiagram
 
 ---
 
-## 📋 Buenas Prácticas para Tools
+##  Buenas Prácticas para Tools
 
 | Práctica | Por qué |
 |----------|---------|

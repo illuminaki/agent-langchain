@@ -4,19 +4,19 @@
 
 ---
 
-## 🎯 ¿Qué es un Chain?
+##  ¿Qué es un Chain?
 
 Un **chain** es una secuencia de operaciones conectadas:
 
 ```mermaid
 graph LR
-    A[📝 Prompt Template] -->|texto formateado| B[🤖 LLM]
-    B -->|respuesta| C[📤 Output]
+    A[ Prompt Template] -->|texto formateado| B[ LLM]
+    B -->|respuesta| C[ Output]
 ```
 
 ---
 
-## 🛠️ Setup Previo
+## ️ Setup Previo
 
 ```python
 # Instalar dependencias
@@ -30,7 +30,7 @@ load_dotenv()  # Carga OPENAI_API_KEY desde .env
 
 ---
 
-## 🚀 Ejemplo 1: Chain Mínimo
+##  Ejemplo 1: Chain Mínimo
 
 ```python
 from langchain_openai import ChatOpenAI
@@ -62,7 +62,7 @@ PUT y DELETE para realizar operaciones sobre recursos identificados por URLs.
 
 ---
 
-## 🔍 ¿Qué Pasó Internamente?
+##  ¿Qué Pasó Internamente?
 
 ```mermaid
 sequenceDiagram
@@ -81,7 +81,7 @@ sequenceDiagram
 
 ---
 
-## 🚀 Ejemplo 2: Chain con Múltiples Variables
+##  Ejemplo 2: Chain con Múltiples Variables
 
 ```python
 prompt = ChatPromptTemplate.from_messages([
@@ -102,7 +102,7 @@ print(respuesta.content)
 
 ---
 
-## 🚀 Ejemplo 3: Chain con Streaming
+##  Ejemplo 3: Chain con Streaming
 
 ```python
 # Streaming — ver la respuesta token por token
@@ -110,11 +110,11 @@ for chunk in chain.stream({"concepto": "machine learning"}):
     print(chunk.content, end="", flush=True)
 ```
 
-> 💡 El streaming es **gratis** con LCEL — no necesitas código extra.
+>  El streaming es **gratis** con LCEL — no necesitas código extra.
 
 ---
 
-## 🚀 Ejemplo 4: Batch — Múltiples Llamadas
+##  Ejemplo 4: Batch — Múltiples Llamadas
 
 ```python
 # Procesar varios inputs a la vez
@@ -132,7 +132,7 @@ for r in respuestas:
 
 ---
 
-## 📋 Resumen de Métodos
+##  Resumen de Métodos
 
 | Método | Uso | Retorno |
 |--------|-----|---------|
@@ -143,7 +143,7 @@ for r in respuestas:
 
 ---
 
-## ⚠️ Errores Comunes
+## ️ Errores Comunes
 
 | Error | Causa | Solución |
 |-------|-------|----------|
@@ -153,7 +153,7 @@ for r in respuestas:
 
 ---
 
-## 💡 Conclusión
+##  Conclusión
 
 Ya tienes tu primer chain funcionando. La magia de LCEL es que puedes **agregar más componentes** con solo poner otro `|`. Eso es exactamente lo que haremos en el siguiente módulo.
 

@@ -4,11 +4,11 @@
 
 ---
 
-## 🎯 ¿Por Qué Son Clave?
+##  ¿Por Qué Son Clave?
 
 Sin parsers:
 ```
-🤖 "La capital de Colombia es Bogotá y tiene aproximadamente 7 millones de habitantes..."
+ "La capital de Colombia es Bogotá y tiene aproximadamente 7 millones de habitantes..."
 ```
 
 Con parsers:
@@ -20,11 +20,11 @@ Con parsers:
 }
 ```
 
-> 💡 **Output parsers son la clave** para integrar respuestas de LLMs con tu código, APIs y bases de datos.
+>  **Output parsers son la clave** para integrar respuestas de LLMs con tu código, APIs y bases de datos.
 
 ---
 
-## 📦 Parsers Disponibles
+##  Parsers Disponibles
 
 | Parser | Output | Cuándo usarlo |
 |--------|--------|---------------|
@@ -36,7 +36,7 @@ Con parsers:
 
 ---
 
-## 🚀 Ejemplo 1: StrOutputParser (Básico)
+##  Ejemplo 1: StrOutputParser (Básico)
 
 ```python
 from langchain_core.output_parsers import StrOutputParser
@@ -55,7 +55,7 @@ print(type(resultado)) # <class 'str'>
 
 ---
 
-## 🚀 Ejemplo 2: JsonOutputParser
+##  Ejemplo 2: JsonOutputParser
 
 ```python
 from langchain_core.output_parsers import JsonOutputParser
@@ -80,7 +80,7 @@ print(resultado)
 
 ---
 
-## 🚀 Ejemplo 3: PydanticOutputParser (⭐ Recomendado)
+##  Ejemplo 3: PydanticOutputParser ( Recomendado)
 
 El más potente — **valida tipos automáticamente**.
 
@@ -119,7 +119,7 @@ print(resultado.precio)  # 49.99 ← ¡Ya es un float!
 
 ---
 
-## 🚀 Ejemplo 4: StructuredOutputParser
+##  Ejemplo 4: StructuredOutputParser
 
 ```python
 from langchain.output_parsers import StructuredOutputParser, ResponseSchema
@@ -149,7 +149,7 @@ print(resultado)
 
 ---
 
-## 🚀 Ejemplo 5: Lista Separada por Comas
+##  Ejemplo 5: Lista Separada por Comas
 
 ```python
 from langchain_core.output_parsers import CommaSeparatedListOutputParser
@@ -173,7 +173,7 @@ print(resultado)
 
 ---
 
-## 🔀 Flujo Completo con Parser
+##  Flujo Completo con Parser
 
 ```mermaid
 sequenceDiagram
@@ -185,12 +185,12 @@ sequenceDiagram
     App->>Prompt: variables + format_instructions
     Prompt->>LLM: prompt formateado con instrucciones de formato
     LLM->>Parser: texto con formato JSON/estructura
-    Parser->>App: objeto Python tipado ✅
+    Parser->>App: objeto Python tipado 
 ```
 
 ---
 
-## ⚠️ Manejo de Errores
+## ️ Manejo de Errores
 
 El LLM a veces no respeta el formato. Usa `OutputFixingParser`:
 
@@ -203,7 +203,7 @@ fixing_parser = OutputFixingParser.from_llm(parser=parser, llm=llm)
 
 ---
 
-## 📋 ¿Cuál Parser Elegir?
+##  ¿Cuál Parser Elegir?
 
 ```mermaid
 graph TD
@@ -214,7 +214,7 @@ graph TD
     
     B --> F[StrOutputParser]
     C --> G[JsonOutputParser]
-    D --> H[PydanticOutputParser ⭐]
+    D --> H[PydanticOutputParser ]
     E --> I[CommaSeparatedListOutputParser]
 ```
 

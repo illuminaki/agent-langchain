@@ -4,7 +4,7 @@
 
 ---
 
-## 🧩 ¿Por Qué Componer Chains?
+##  ¿Por Qué Componer Chains?
 
 Un solo chain hace una tarea. Pero los problemas reales requieren **múltiples pasos**:
 
@@ -13,11 +13,11 @@ graph LR
     A[Analizar texto] --> B[Extraer datos] --> C[Generar reporte]
 ```
 
-> 💡 En lugar de meter todo en un solo prompt gigante, **divides en pasos** donde cada chain tiene una responsabilidad clara.
+>  En lugar de meter todo en un solo prompt gigante, **divides en pasos** donde cada chain tiene una responsabilidad clara.
 
 ---
 
-## 🔗 Composición con LCEL (Pipe)
+##  Composición con LCEL (Pipe)
 
 ### Ejemplo 1: Chain Secuencial Simple
 
@@ -52,7 +52,7 @@ print(f"\nExplicación: {explicacion}")
 
 ---
 
-## 🔄 RunnablePassthrough y RunnableLambda
+##  RunnablePassthrough y RunnableLambda
 
 ### Ejemplo 2: Pipeline Completo con LCEL
 
@@ -87,7 +87,7 @@ print(resultado)
 
 ---
 
-## 🔀 Chains en Paralelo
+##  Chains en Paralelo
 
 ### Ejemplo 3: RunnableParallel
 
@@ -109,8 +109,8 @@ chain_paralelo = RunnableParallel(
 )
 
 resultado = chain_paralelo.invoke({"tecnologia": "microservicios"})
-print("✅ Pros:", resultado["pros"])
-print("❌ Contras:", resultado["contras"])
+print(" Pros:", resultado["pros"])
+print(" Contras:", resultado["contras"])
 ```
 
 ```mermaid
@@ -123,7 +123,7 @@ graph TD
 
 ---
 
-## 🔁 Patrón: Chain que Alimenta a Otro Chain
+##  Patrón: Chain que Alimenta a Otro Chain
 
 ### Ejemplo 4: Análisis → Recomendación
 
@@ -155,7 +155,7 @@ print(resultado)
 
 ---
 
-## 📐 Cuándo Usar Cada Patrón
+##  Cuándo Usar Cada Patrón
 
 | Patrón | Cuándo usarlo |
 |--------|---------------|
@@ -166,7 +166,7 @@ print(resultado)
 
 ---
 
-## ⚠️ Tips Importantes
+## ️ Tips Importantes
 
 1. **Divide y vencerás** — Prompts más pequeños y específicos > un prompt gigante
 2. **Nombra tus chains** — Facilita el debugging

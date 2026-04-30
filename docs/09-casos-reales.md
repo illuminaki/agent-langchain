@@ -4,13 +4,13 @@
 
 ---
 
-## 🗺️ Mapa de lo Aprendido → Aplicación Real
+## ️ Mapa de lo Aprendido → Aplicación Real
 
 ```mermaid
 graph TD
-    A[Módulos 01-08] --> B[🤖 Chatbot de Soporte]
-    A --> C[📋 Asistente Interno]
-    A --> D[⚡ Automatización]
+    A[Módulos 01-08] --> B[ Chatbot de Soporte]
+    A --> C[ Asistente Interno]
+    A --> D[ Automatización]
     
     B --> E["Chains + RAG + Memory"]
     C --> F["Agent + Tools + Supabase"]
@@ -19,7 +19,7 @@ graph TD
 
 ---
 
-## 🤖 Caso 1: Chatbot de Soporte con RAG
+##  Caso 1: Chatbot de Soporte con RAG
 
 **Problema:** Los usuarios hacen las mismas preguntas una y otra vez y el equipo de soporte no da abasto.
 
@@ -29,7 +29,7 @@ graph TD
 
 ```mermaid
 graph LR
-    A[📄 Docs/FAQs] --> B[Embeddings]
+    A[ Docs/FAQs] --> B[Embeddings]
     B --> C[(Supabase)]
     D[Usuario pregunta] --> E[RAG Chain]
     C --> E
@@ -85,13 +85,13 @@ respuesta = chatbot_soporte.invoke("¿Cuál es su política de reembolso?")
 ```
 
 ### Módulos que usa
-- ✅ RAG (07) — Busca en documentación real
-- ✅ Chains (03, 04) — Pipeline de procesamiento
-- ✅ Output Parsers (05) — Si necesitas respuestas estructuradas
+-  RAG (07) — Busca en documentación real
+-  Chains (03, 04) — Pipeline de procesamiento
+-  Output Parsers (05) — Si necesitas respuestas estructuradas
 
 ---
 
-## 📋 Caso 2: Asistente Interno para Empresas
+##  Caso 2: Asistente Interno para Empresas
 
 **Problema:** Los empleados pierden tiempo buscando información en múltiples sistemas (Notion, Slack, Drive, DB).
 
@@ -101,14 +101,14 @@ respuesta = chatbot_soporte.invoke("¿Cuál es su política de reembolso?")
 
 ```mermaid
 graph TD
-    A[Empleado pregunta] --> B{🤖 Agent}
-    B --> C[🔧 Buscar en Supabase]
-    B --> D[🔧 Consultar API interna]
-    B --> E[🔧 Buscar en docs RAG]
+    A[Empleado pregunta] --> B{ Agent}
+    B --> C[ Buscar en Supabase]
+    B --> D[ Consultar API interna]
+    B --> E[ Buscar en docs RAG]
     C --> B
     D --> B
     E --> B
-    B --> F[📋 Respuesta consolidada]
+    B --> F[ Respuesta consolidada]
 ```
 
 ### Código Clave
@@ -171,13 +171,13 @@ asistente.invoke({
 ```
 
 ### Módulos que usa
-- ✅ Agents (08) — Decide qué consultar
-- ✅ Tools (06) — Conecta con Supabase y APIs
-- ✅ RAG (07) — Busca en documentos internos
+-  Agents (08) — Decide qué consultar
+-  Tools (06) — Conecta con Supabase y APIs
+-  RAG (07) — Busca en documentos internos
 
 ---
 
-## ⚡ Caso 3: Automatización de Procesos
+##  Caso 3: Automatización de Procesos
 
 **Problema:** Procesos repetitivos como clasificar tickets, generar reportes, o procesar formularios toman demasiado tiempo.
 
@@ -187,10 +187,10 @@ asistente.invoke({
 
 ```mermaid
 graph LR
-    A[📥 Nuevo ticket] --> B[🤖 Clasificar]
-    B --> C[📊 Prioridad + Categoría]
-    C --> D[💾 Guardar en Supabase]
-    D --> E[📧 Notificar equipo]
+    A[ Nuevo ticket] --> B[ Clasificar]
+    B --> C[ Prioridad + Categoría]
+    C --> D[ Guardar en Supabase]
+    D --> E[ Notificar equipo]
 ```
 
 ### Código Clave
@@ -242,38 +242,38 @@ def procesar_ticket(texto_ticket: str):
 # Uso
 ticket = "La app se cae cuando intento subir una foto de perfil mayor a 5MB"
 resultado = procesar_ticket(ticket)
-print(f"📋 {resultado.resumen}")
-print(f"🏷️ {resultado.categoria} | ⚡ {resultado.prioridad}")
-print(f"🏢 → {resultado.departamento}")
+print(f" {resultado.resumen}")
+print(f"️ {resultado.categoria} |  {resultado.prioridad}")
+print(f" → {resultado.departamento}")
 ```
 
 **Output:**
 ```
-📋 La aplicación falla al subir fotos de perfil mayores a 5MB
-🏷️ bug | ⚡ alta
-🏢 → Desarrollo
+ La aplicación falla al subir fotos de perfil mayores a 5MB
+️ bug |  alta
+ → Desarrollo
 ```
 
 ### Módulos que usa
-- ✅ Output Parsers (05) — Datos estructurados para la DB
-- ✅ Chains (03, 04) — Pipeline de procesamiento
-- ✅ Supabase — Persistencia de datos
+-  Output Parsers (05) — Datos estructurados para la DB
+-  Chains (03, 04) — Pipeline de procesamiento
+-  Supabase — Persistencia de datos
 
 ---
 
-## 📊 Resumen: ¿Qué Módulo Para Qué Caso?
+##  Resumen: ¿Qué Módulo Para Qué Caso?
 
 | Caso de Uso | Chains | Parsers | RAG | Tools | Agents |
 |-------------|--------|---------|-----|-------|--------|
-| Chatbot Soporte | ✅ | ✅ | ✅ | ○ | ○ |
-| Asistente Interno | ✅ | ○ | ✅ | ✅ | ✅ |
-| Automatización | ✅ | ✅ | ○ | ✅ | ○ |
+| Chatbot Soporte |  |  |  | ○ | ○ |
+| Asistente Interno |  | ○ |  |  |  |
+| Automatización |  |  | ○ |  | ○ |
 
-✅ = Fundamental | ○ = Opcional
+ = Fundamental | ○ = Opcional
 
 ---
 
-## 🚀 ¿Qué Sigue?
+##  ¿Qué Sigue?
 
 Ahora que conoces los fundamentos, te recomendamos:
 
@@ -285,7 +285,7 @@ Ahora que conoces los fundamentos, te recomendamos:
 
 ---
 
-## 📚 Recursos Adicionales
+##  Recursos Adicionales
 
 | Recurso | Link |
 |---------|------|
@@ -297,4 +297,4 @@ Ahora que conoces los fundamentos, te recomendamos:
 ---
 
 **← Anterior:** [08 - Agents](08-agents.md)  
-**🏠 Inicio:** [README](../README.md)
+** Inicio:** [README](../README.md)

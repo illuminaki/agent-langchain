@@ -1,0 +1,86 @@
+# LangChain — Guía de Conceptos Clave
+
+## ¿Qué es LangChain?
+
+LangChain es un framework de Python (y JavaScript) que resuelve los problemas más comunes al trabajar con LLMs:
+contexto limitado, falta de memoria, respuestas no estructuradas y desconexión del mundo real.
+Ofrece componentes modulares que se pueden combinar como piezas de Lego.
+
+## Componentes Principales
+
+### Prompts
+Los PromptTemplates permiten crear plantillas reutilizables con variables.
+En lugar de concatenar strings a mano, defines el template una vez y LangChain
+inyecta los valores automáticamente. Existen ChatPromptTemplate para modelos de chat
+y PromptTemplate para modelos de texto simple.
+
+### LLMs y Chat Models
+LangChain soporta docenas de proveedores: OpenAI, Anthropic, Google, Mistral, Ollama (local).
+La interfaz es la misma para todos — cambiar de modelo es cambiar una línea de código.
+ChatOpenAI es el wrapper para modelos GPT-4 y GPT-4o-mini.
+
+### Chains (LCEL)
+Las chains conectan componentes usando el operador pipe (|).
+LCEL (LangChain Expression Language) es el sistema declarativo moderno.
+Una chain básica es: prompt | llm | output_parser
+Soporta .invoke(), .stream(), .batch() y versiones async (.ainvoke, .astream, .abatch).
+
+### Output Parsers
+Convierten el texto libre del LLM en datos estructurados.
+StrOutputParser devuelve texto simple.
+PydanticOutputParser valida y tipifica automáticamente usando modelos Pydantic.
+JsonOutputParser devuelve diccionarios Python.
+Son esenciales para integrar respuestas de LLMs con APIs y bases de datos.
+
+### Memory
+LangChain tiene componentes de memoria para mantener historial de conversación.
+ChatMessageHistory almacena mensajes en memoria (RAM).
+RunnableWithMessageHistory envuelve cualquier chain para darle memoria persistente.
+En producción se puede usar Redis, SQLite o Supabase para persistir el historial.
+
+### Tools
+Los Tools son funciones Python que el LLM puede decidir ejecutar.
+Se definen con el decorador @tool y un docstring descriptivo.
+El LLM lee el docstring para decidir cuándo usar cada herramienta.
+Permiten conectar el LLM con APIs, bases de datos, calculadoras y cualquier sistema externo.
+
+### Agents
+Un Agent combina un LLM con tools y le permite razonar sobre qué pasos seguir.
+Usan el patrón ReAct: Reasoning (pensar) + Acting (ejecutar tool) + Observing (ver resultado).
+AgentExecutor gestiona el loop de razonamiento hasta llegar a la respuesta final.
+Se diferencian de las chains en que el flujo es dinámico, no predefinido.
+
+### RAG (Retrieval-Augmented Generation)
+RAG resuelve las alucinaciones dándole al LLM contexto real antes de responder.
+Pipeline: Documentos → Chunks → Embeddings → Vector Store → Retriever → LLM.
+Los embeddings son representaciones numéricas del significado del texto.
+La búsqueda semántica encuentra chunks similares a la pregunta del usuario.
+FAISS es un vector store local ideal para desarrollo y pruebas.
+Supabase con pgvector es la opción recomendada para producción.
+
+## Instalación
+
+Para instalar LangChain con soporte OpenAI:
+pip install langchain langchain-openai langchain-community python-dotenv
+
+Para RAG con FAISS (local, sin servidor):
+pip install faiss-cpu
+
+Para RAG con Supabase:
+pip install supabase
+
+## Variables de Entorno Necesarias
+
+OPENAI_API_KEY: tu clave de API de OpenAI (obligatoria)
+SUPABASE_URL: URL de tu proyecto Supabase (solo para RAG con Supabase)
+SUPABASE_KEY: clave anon de Supabase (solo para RAG con Supabase)
+
+## Buenas Prácticas
+
+1. Usa modelos pequeños (gpt-4o-mini) para desarrollo y pruebas — son más baratos.
+2. Usa temperature=0 para tareas analíticas, 0.7-1.0 para tareas creativas.
+3. Los docstrings de los tools son críticos — el LLM los lee para decidir.
+4. Siempre valida las respuestas del LLM con output parsers antes de usarlas en código.
+5. Para RAG, chunk_size de 300-500 caracteres funciona bien para la mayoría de casos.
+6. Usa chunk_overlap del 10-15% para no perder contexto entre chunks.
+7. Guarda el .env en .gitignore — nunca subas claves de API a git.
